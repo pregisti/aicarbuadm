@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes da OS</h3>
+    <div class="card"> 
+        <div class="card-header">
+            <h3 class="card-text"><strong>Nº OS: </strong> {{ object.number_os }}</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-text"><strong>Parceiro: </strong> {{ object.partner_name }}</p>
+            <p class="card-text"><strong>CNPJ: </strong> {{ object.partner_cnpj }}</p>
+            <p class="card-text"><strong>Categoria: </strong> {{ object.partner_category }}</p>
+            <p class="card-text"><strong>Status: </strong> {{ object.status }}</p>           
+            <p class="card-text"><strong>Valor Total de Serviços: </strong> R$ {{ object.total_services }}</p>
+            <p class="card-text"><strong>Valor Total de Peças: </strong> R$ {{ object.total_products }}</p>
+            <p class="card-text"><strong>Valor Total da OS: </strong> R$ {{ object.total_os }}</p>
+            <p class="card-text"><strong>Próxima Manutenção: </strong> R$ {{ object.next_maintenance_date }}</p>
+            <p class="card-text"><strong>Observações: </strong> {{ object.comments }}</p>
+        </div>
+    </div>
+    
+    <!-- Exibir a lista de Produtos -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5>Produtos</h5>
+        </div>
+        <div class="card-body">
+            {% if object.products %}
+                <ul>
+                    {% for product in object.products %}
+                        <li>{{ product.title }} - R$ {{ product.seller_price }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nenhum produto cadastrado.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Exibir a lista de Serviços -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5>Serviços</h5>
+        </div>
+        <div class="card-body">
+            {% if object.services %}
+                <ul>
+                    {% for service in object.services %}
+                        <li>{{ service.name }} - R$ {{ service.hourly_rate }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nenhum serviço cadastrado.</p>
+            {% endif %}
+        </div>
+    </div>
+    <a href="{% url 'budget_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+    <button type="submit" class="btn btn-primary mt-3">Imprimir</button>
+</div>
+
+{% endblock %}

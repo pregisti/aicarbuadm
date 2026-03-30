@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Cadastrar Serviço</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" class="form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Gravar</button>
+            </form>
+        </div>
+
+    </div>
+    <a href="{% url 'service_list' %}" class="btn btn-secondary mt-3">Cancelar e Voltar</a>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const hourlyRateInput = document.getElementById("id_hourly_rate");
+        const hoursInput = document.getElementById("id_hours");
+        const totalServiceField = document.createElement("p");
+    
+        totalServiceField.innerHTML = "<strong>Valor Total do Serviço: R$ <span id='total_service_value'>0.00</span></strong>";
+        hoursInput.parentNode.insertBefore(totalServiceField, hoursInput.nextSibling);
+    
+        function updateTotal() {
+            const hourlyRate = parseFloat(hourlyRateInput.value) || 0;
+            const hours = parseInt(hoursInput.value) || 0;
+            document.getElementById("total_service_value").textContent = (hourlyRate * hours).toFixed(2);
+        }
+    
+        hourlyRateInput.addEventListener("input", updateTotal);
+        hoursInput.addEventListener("input", updateTotal);
+    });
+    </script>
+
+{% endblock %}

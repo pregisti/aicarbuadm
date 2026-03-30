@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block name %}
+  CARBU - Serviços
+{% endblock %}
+
+{% block content %}
+
+
+<div class="mb-4"></div>
+
+  <div class="mb-4"></div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <form method="get" action="{% url 'service_list' %}">
+        <div class="input-group">
+          <input type="text" class="form-control" name="name" placeholder="Título" value="{{ request.GET.name }}">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+    {% if perms.services.add_service %}
+      <div class="col-md-6">
+        <a href="{% url 'service_create' %}" class="btn btn-success float-end">
+          <i class="bi bi-plus"></i> Novo Serviço
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <form method="get" action="{% url 'service_list' %}">
+        <div class="input-group">
+          <select class="form-select" name="service"> <!-- aqui estamos usando a sobrecarga do método get_context_data, para carregar os options-->
+            <option value="" {% if not request.GET.service %} selected {% endif %}>Todas os Serviços</option>
+            {% for service in services %}
+              <option value="{{ service.id }}" {% if request.GET.service == service.id %} selected {% endif %}>{{ service.name }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-filter"></i> Filtrar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>Serviço</th>
+          <th>Valor/Hora</th>
+          <th>Tempo de Execução</th>
+          <th>Vlr Total do Serviço</th>
+          <th>Descrição</th>
+          <th>Observações</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody> 
+        {% for service in services %}
+          <tr>
+            <td>
+                <a href="{% url 'service_detail' service.id %}" class="text-primary fw-semibold">
+                    {{ service.id }}
+                </a>
+            </td>
+            <td>{{ service.name }}</td>
+            <td>{{ service.hours }}</td>
+            <td>{{ service.hourly_rate }}</td>
+            <td>{{ service.total_service }}</td>
+            <td>{{ service.description }}</td>
+            <td>{{ service.comments }}</td>
+            <td>
+              {% if perms.services_view_service %}
+                <a href="{% url 'service_detail' service.id %}" class="btn btn-info btn-sm">
+                  <i class="bi bi-eye"></i>
+                </a>
+              {% endif %}
+              
+              {% if perms.services.change_service %}
+                <a href="{% url 'service_update' service.id %}" class="btn btn-warning btn-sm">
+                  <i class="bi bi-pencil"></i>
+                </a>
+              {% endif %}
+
+              {% if perms.services.delete_service %}
+                <a href="{% url 'service_delete' service.id %}" class="btn btn-danger btn-sm btn-delete">
+                  <i class="bi bi-trash"></i>
+                </a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include 'components/_pagination.html' %}
+
+{% endblock %}

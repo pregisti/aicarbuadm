@@ -1,0 +1,47 @@
+{% if latitude and longitude %}
+<button type="button" class="btn btn-info mt-3" data-bs-toggle="modal" data-bs-target="#mapModal">
+    Ver Localização no Mapa
+</button>
+
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mapModalLabel">Localização de {{ title }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <div id="mapid" style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let map;
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const modal = document.getElementById('mapModal');
+
+        modal.addEventListener('shown.bs.modal', function () {
+            requestAnimationFrame(() => {
+                const lat = parseFloat("{{ latitude|floatformat:'6'|escapejs }}");
+                const lon = parseFloat("{{ longitude|floatformat:'6'|escapejs }}");
+
+                if (map) map.remove();
+
+                map = new google.maps.Map(document.getElementById("mapid"), {
+                    center: { lat: lat, lng: lon },
+                    zoom: 16,
+                });
+
+                new google.maps.Marker({
+                    position: { lat: lat, lng: lon },
+                    map: map,
+                    title: "{{ title|escapejs|safe }}"
+                });
+            });
+        });
+    });
+</script>
+{% endif %}

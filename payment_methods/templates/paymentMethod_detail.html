@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do Método de Pagamento</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title"><strong>Método de Pagamento </strong>{{ object.name }}</h3> <!--aqui a view está enviando estas informações para serem apresentadas em tela html-->
+            <p class="card-text"><strong>Descrição:</strong> {{ object.description }}</p><!--a class card-title deixa o campo em formato de título, e card-text ele aplica o padrão de form texto--> 
+        </div>
+    </div>
+    <a href="{% url 'paymentMethod_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+</div>
+
+{% endblock %}

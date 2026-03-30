@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes da Promoção</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">{{ object.name }}</h3> <!--aqui a view está enviando estas informações para serem apresentadas em tela html-->
+            <p class="card-text">{{ object.description }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.discount_type }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.discount_value }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.start_date }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.end_date }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.active }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.applicable_services }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.applicable_products }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.participating_partners }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.elibilility }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.promo_code }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.usage_limit_per_customer }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.total_usage_limit }}</p> <!--card-text ele aplica o padrão de form texto-->    
+            <p class="card-text">{{ object.banner }}</p> <!--card-text ele aplica o padrão de form texto-->    
+            <p class="card-text">{{ object.priority }}</p> <!--card-text ele aplica o padrão de form texto-->    
+            
+        </div>
+    </div>
+    <a href="{% url 'promo_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+</div>
+
+{% endblock %}

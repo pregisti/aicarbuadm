@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do Veículo</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">{{ object.client }}</h3> <!--aqui a view está enviando estas informações para serem apresentadas em tela html-->
+            <p class="card-text">{{ object.plates }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.renavan }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.brand }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.model }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.year_factory }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.year_model }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.color }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.motor }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.fuel }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.category }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.km }}</p> <!--card-text ele aplica o padrão de form texto-->           
+            <p class="card-text">{{ object.description }}</p> <!--card-text ele aplica o padrão de form texto-->           
+        </div>
+    </div>
+    <a href="{% url 'car_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+</div>
+
+{% endblock %}

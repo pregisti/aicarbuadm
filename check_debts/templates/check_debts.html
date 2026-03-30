@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="display-6">Consulta de Débitos Veiculares</h3>
+
+    <!-- Exibe mensagens do Django (success, error, etc.) -->
+    {% if messages %}
+        <div class="mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="card w-100 mt-3" style="max-width: 800px;">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form.plates.label_tag }}
+                    {{ form.plates }}
+                    {% if form.plates.errors %}
+                        <div class="text-danger">{{ form.plates.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.renavam.label_tag }}
+                    {{ form.renavam }}
+                    {% if form.renavam.errors %}
+                        <div class="text-danger">{{ form.renavam.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-warning">
+                        {{ form.non_field_errors.0 }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">Consultar</button>
+            </form>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-danger mt-3 mx-3">{{ error }}</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

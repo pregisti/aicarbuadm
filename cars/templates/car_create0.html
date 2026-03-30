@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --surface2: #1e2130;
+    --border: #2a2f45;
+    --accent: #4f6ef7;
+    --accent2: #7c3aed;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --radius: 12px;
+  }
+
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; }
+
+  .page-header {
+    padding: 2rem 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .page-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.75rem; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin: 0;
+  }
+  .page-subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+  .form-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem;
+    max-width: 860px;
+  }
+
+  /* Override Django form paragraph styling */
+  .form-card p { margin-bottom: 1.25rem; }
+  .form-card label {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.4rem;
+  }
+  .form-card input[type="text"],
+  .form-card input[type="number"],
+  .form-card input[type="email"],
+  .form-card input[type="date"],
+  .form-card select,
+  .form-card textarea {
+    width: 100%; box-sizing: border-box;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.65rem 0.9rem;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .form-card input:focus,
+  .form-card select:focus,
+  .form-card textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,110,247,0.15);
+  }
+  .form-card textarea { min-height: 100px; resize: vertical; }
+
+  .form-actions {
+    display: flex; gap: 0.75rem; align-items: center;
+    padding-top: 1.5rem; margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn-save {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border: none; border-radius: var(--radius);
+    padding: 0.65rem 1.75rem; font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: opacity 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(79,110,247,0.35);
+  }
+  .btn-save:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-cancel {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.3rem;
+    transition: color 0.2s;
+  }
+  .btn-cancel:hover { color: var(--text); }
+</style>
+
+<div class="page-header">
+  <h1 class="page-title">Cadastrar Veículo</h1>
+  <p class="page-subtitle">Preencha os dados abaixo para registrar um novo veículo</p>
+</div>
+
+<div class="form-card">
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+      <button type="submit" class="btn-save">
+        <i class="bi bi-floppy"></i> Gravar
+      </button>
+      <a href="{% url 'car_list' %}" class="btn-cancel">
+        <i class="bi bi-arrow-left"></i> Cancelar e Voltar
+      </a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

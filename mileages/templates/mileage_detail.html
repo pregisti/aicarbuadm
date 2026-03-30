@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes da KM do Veículo</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="card-header">
+                <h5>Veículo</h5>
+            </div>
+            <p class="card-title">Placas: {{ object.car.plates }}</p> <!--aqui a view está enviando estas informações para serem apresentadas em tela html-->
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="card-header">
+                <h5>Detalhes de KM do Veículo</h5>
+            </div>
+
+            <p class="card-text">Quilometragem Atual: {{ object.mileage }}</p>
+            <p class="card-text">Data de Atualização: {{ object.date }}</p>
+            <p class="card-text">Tipo de Usuário que Atualizou: {{ object.surce }}</p>
+            <p class="card-text">Data de Cadastro: {{ object.created_at }}</h3>
+        </div>
+    </div>
+    <a href="{% url 'alert_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title  %} CARBU - Parceiros {% endblock %}
+
+{% block content %}
+
+<div class="mb-3"> </div> <!--esta div está apenas para criar um espaçamento entre o quado de dash e os campos de pesquisa-->
+
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <form method="get" action="{% url 'partner_list' %}">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="name" placeholder="Razão Social" value="{{ request.GET.name }}">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        {% if perms.partners.add_partner %}
+            <div class="col-md-6">
+                <a href="{% url 'partner_create' %}" class="btn btn-success float-end">
+                    <i class="bi bi-plus">Novo Parceiro</i>
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Razão Social</th>
+                    <th>Nome Fantasia</th>
+                    <th>CNPJ</th>
+                    <th>CNAE</th>
+                    <th>Categoria</th>
+                    <th>Tipo</th>
+                    <th>Rua, Av.</th>
+                    <th>Nº</th>
+                    <th>Bairro</th>
+                    <th>Cidade</th>
+                    <th>UF</th>
+                    <th>CEP</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Telefone</th>
+                    <th>E-Mail</th>
+                    <th>Site</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                    <th>Contato</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for partner in partners %}
+                    <tr>
+                        <td> {{ partner.name }}</td>
+                        <td> {{ partner.fantasy_name }}</td>
+                        <td> {{ partner.cnpj }}</td>
+                        <td> {{ partner.cnae }}</td>
+                        <td> {{ partner.category }}</td>
+                        <td> {{ partner.type }}</td>
+                        <td> {{ partner.street }}</td>
+                        <td> {{ partner.number }}</td>
+                        <td> {{ partner.district }}</td>
+                        <td> {{ partner.city }}</td>
+                        <td> {{ partner.state }}</td>
+                        <td> {{ partner.zip_code }}</td>
+                        <td> {{ partner.latitude }}</td>
+                        <td> {{ partner.longitude }}</td>
+                        <td> {{ partner.phone }}</td>
+                        <td> {{ partner.e_mail }}</td>
+                        <td> {{ partner.site }}</td>
+                        <td> {{ partner.description }}</td>
+                        <td> {{ partner.status }}</td>
+                        <td> {{ partner.contact }}</td>
+
+                        <td>
+                            {% if perms.partners.view_partner %}
+                                <a href="{% url 'partner_detail' partner.id %}" class="btn btn-info btn-sm">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            {% endif %}
+                        
+
+                        
+                            {% if perms.partners.change_partner %}
+                                <a href="{% url 'partner_update' partner.id %}" class="btn btn-warning btn-sm">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            {% endif %}
+                        
+
+                        
+                            {% if perms.partners.delete_partner %}
+                                <a href="{% url 'partner_delete' partner.id %}" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            {% endif %}
+                        </td>        
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% include 'components/_pagination.html' %}
+{% endblock %}
+

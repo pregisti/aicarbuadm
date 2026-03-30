@@ -1,0 +1,131 @@
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{#}"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item me-4">
+            <a href="{% url 'home' %}" class="nav-link px-0 align-middle">
+              <i class="bi bi-speedometer2"></i> Dashboard
+              <!--Dashboard com métricas de desempenho das oficinas.
+                  Ranking de oficinas com base em faturamento, número de OSs, etc.
+                  Tendências de mercado (ex: serviços mais solicitados).-->
+            </a>
+          </li>
+
+          <li class="nav-item dropdown me-2">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Cadastros
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="{% url 'client_list' %}">Clientes</a></li>
+              <li><a class="dropdown-item" href="{% url 'car_list' %}">Veículos</a></li>
+              <li><a class="dropdown-item" href="{% url 'brand_list' %}">Marcas</a></li>
+              <li><a class="dropdown-item" href="{% url 'bdcategorie_list' %}">Categoria Marca</a></li>
+              <li><a class="dropdown-item" href="{% url 'supplier_list' %}">Fornecedores</a></li>
+              
+            </ul>
+          </li>
+           <!--          
+            <li class="nav-item dropdown me-2">
+              <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Comissões
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                <li><a class="dropdown-item" href="#">Cadastro de Comissões</a></li>
+                <li><a class="dropdown-item" href="#">Comissões a Receber</a></li>
+              </ul>
+            </li>
+          -->
+            
+            <li class="nav-item dropdown me-2">
+              <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Financeiro
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                
+                <li><a class="dropdown-item" href="#">Faturas</a></li>
+                <li><a class="dropdown-item" href="#">Meios de Pagamento</a></li>
+                <li><a class="dropdown-item" href="{% url 'check_debts' %}">Consultar Débitos Veiculares</a></li>
+              </ul>
+            </li>
+            
+            <li class="nav-item dropdown me-2">
+              <a class="nav-link dropdown-toggle" href="#" id="clientsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Gestão de Parceiros
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="registrationsDropdown">                            
+                <li><a class="dropdown-item" href="{% url 'partner_list' %}">Cadastro de Parceiros</a></li>              
+                <li><a class="dropdown-item" href="{% url 'category_list' %}">Categorias de Parcerias</a></li>                
+                <li><a class="dropdown-item" href="{% url 'promo_list' %}">Cadastro de Campanhas</a></li>
+                 
+              </ul>
+            </li>
+            
+            <li class="nav-item dropdown me-2">
+              <a class="nav-link dropdown-toggle" href="#" id="clientsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Serviços & Peças
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="registrationsDropdown">                            
+                <li><a class="dropdown-item" href="{% url 'service_list' %}">Cadastro de Serviços</a></li>              
+                <li><a class="dropdown-item" href="{% url 'product_list' %}">Cadastro de Peças</a></li>
+                 
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown me-2">
+              <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Movimentação OS's
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                <li><a class="dropdown-item" href="{% url 'budget_list' %}">Ordens de Serviços</a></li>
+                <!--<li><a class="dropdown-item" href="#">Faturamento Mensal - Parceiro </a></li>
+                <li><a class="dropdown-item" href="#">Comparativo de Faturamento</a></li>-->
+              </ul>
+            </li>
+            <li class="nav-item dropdown me-2">
+              <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Seguros
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                <li><a class="dropdown-item" href="{% url 'quote_list' %}">Cotações</a></li>
+              </ul>
+          </li>
+            
+            <li class="nav-item dropdown me-2">
+              <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Dashboard
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                <li><a class="dropdown-item" href="{% url 'dashboard_list' %}">Dashboards</a></li>
+                <li><a class="dropdown-item" href="{% url 'alert_list' %}">Alertas</a></li>
+                <li><a class="dropdown-item" href="{% url 'mileage_list' %}">Atualizar KM</a></li>
+              </ul>
+
+            </li>             
+          
+          
+        </ul>
+        
+        <!-- Opção "Sair" no canto superior direito -->
+        
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            {% if user.is_authenticated %}
+              <form action="{% url 'logout' %}" method="post" class="nav-link px-0 align-middle">
+                {% csrf_token %} 
+                <button type="submit" class="btn btn-link text-decoration-none text-white">
+                  <i class="bi bi-box-arrow-right"></i> Sair
+                </button>
+              </form>
+            {% endif %}
+          </li>
+        </ul>
+        
+      </div>
+    </div>
+  </nav>
+  

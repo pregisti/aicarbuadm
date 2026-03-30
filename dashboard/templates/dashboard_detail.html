@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do Cliente</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="card-header">
+                <h5>Dados Pessoais</h5>
+            </div>
+                <p class="card-title">Nome: {{ object.name }}</p>
+                <p class="card-text">Sexo: {{ object.sex }}</p>
+                <p class="card-text">CNPJ/CPF: {{ object.cpf_cnpj }}</p>
+                <p class="card-text">Celular: {{ object.celphone }}</p>
+                <p class="card-text">Fixo: {{ object.phone }}</p>
+                <p class="card-text">E-mail: {{ object.email }}</p>
+                <p class="card-text">CNPJ-Parceiro: {{ object.partner_cnpj }}</p>
+        </div>        
+    </div>
+    <div class="card mt-4">
+        <div class="card-body">
+            <div class="card-header">
+                    <h5>Dados de Endereço</h5>
+            </div>
+                <p class="card-text">Rua:</strong> {{ object.street }} Nº: {{ object.number }}</p>
+                <p class="card-text">Bairro: {{ object.district }}</p>
+                <p class="card-text">Cidade: {{ object.city }}</p>
+                <p class="card-text">UF: {{ object.state }}</p>
+                <p class="card-text">CEP: {{ object.zipcode }}</p>
+                <p class="card-text">Latitude: {{ object.latitude }}</p>
+                <p class="card-text">Longitude: {{ object.longitude }}</p>
+                <p class="card-text">Comentários: {{ object.comments }}</p>
+                <p class="card-text">CNPJ do Parceiro Associado: {{ object.partner_cnpj }}</p>
+        </div>
+    </div>    
+    
+
+    <a href="{% url 'client_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+
+    {% if object.latitude and object.longitude %}
+    <button type="button" class="btn btn-info mt-3" data-bs-toggle="modal" data-bs-target="#mapModal">
+        Ver Localização no Mapa
+    </button>
+    {% endif %}
+</div>
+
+<!-- Modal com o mapa -->
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mapModalLabel">Localização de {{ object.name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <div id="mapid" style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script Google Maps -->
+<script>
+    let map;
+
+    function initMap() {
+        const modal = document.getElementById('mapModal');
+        const lat = parseFloat("{{ object.latitude|floatformat:'6'|escapejs }}");
+        const lon = parseFloat("{{ object.longitude|floatformat:'6'|escapejs }}");
+        const location = { lat: lat, lng: lon };
+
+        modal.addEventListener('shown.bs.modal', function () {
+            // Limpa conteúdo anterior, se necessário
+            document.getElementById('mapid').innerHTML = '';
+
+            map = new google.maps.Map(document.getElementById('mapid'), {
+                center: location,
+                zoom: 16
+            });
+
+            new google.maps.Marker({
+                position: location,
+                map: map,
+                title: "{{ object.name|escapejs }}"
+            });
+        });
+    }
+</script>
+
+<script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA5dm-6M7b_4Xk3MCYrJnECsPFUfo-Tk4U&callback=initMap">
+</script>
+{% endblock %}

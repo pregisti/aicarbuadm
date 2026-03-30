@@ -1,0 +1,34 @@
+<!-- localizacao/templates/localizacao/mapa.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Localização por CEP</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        #map { height: 400px; }
+    </style>
+</head>
+<body>
+    <h1>Buscar Localização por CEP</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="cep" placeholder="Digite o CEP">
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if lat and lon %}
+        <h2>Localização encontrada:</h2>
+        <div id="map"></div>
+        <script>
+            var map = L.map('map').setView([{ lat }, { lon }], 16);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: 'Map data © OpenStreetMap contributors'
+            }).addTo(map);
+            L.marker([{ lat }, { lon }]).addTo(map)
+                .bindPopup('Localização encontrada').openPopup();
+        </script>
+    {% endif %}
+    <a href="{% url 'client_detail' cliente.pk %}" class="btn btn-secondary mt-3">Voltar</a> 
+</body>
+</html>

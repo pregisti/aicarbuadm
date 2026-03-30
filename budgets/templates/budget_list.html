@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %} CARBU - Orçamentos {% endblock %}
+
+{% block content %}
+
+<div class="mb-3"> </div> <!--esta div está apenas para criar um espaçamento entre o quado de dash e os campos de pesquisa-->
+
+    <!--aqui estamos incluindo o campo de busca na tela-->
+    <div class="row mb-3"> <!--aqui estamos definindo uma linha na tela, que conterá o campo de pesquisa e botão para criar nova marca, cada uma em uma DIV-->
+        <div class="col-md-6">
+            <form method="get" action="{% url 'budget_list' %}"> <!--aqui o form com método get, aciona a url budget_lis (aquele name que incluimos na url)-->
+                <div class="input-group">
+                    <input type="text" class="form-control" number_os="number_os" placeholder="Número da OS" value="{{ request.GET.number_os}}"> <!--class=form-control, deixa o controle/layout por conta do bootstrap-->
+                    <button type="submit" class="btn btn-primary"> <!--aqui é a definição do botão azul-->
+                        <i class="bi bi-search"></i> <!--ícone no botão igual a lupa-->
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <!--aqui definimos as colunas da tabela, cada novo th é uma coluna nova-->
+                    
+                    <th>Nº OS</th>
+                    <th>Parceiro</th>
+                    <th>CNPJ</th>
+                    <th>Categoria</th>
+                    <th>Status OS</th>
+                    <th>Vlr Serviços</th>
+                    <th>Vlr Peças</th>
+                    <th>Total OS</th>                    
+                    <th>Placas</th>
+                    <th>Cliente</th>
+                    <th>Peças</th>
+                    <th>Serviços</th>
+                    <th>Observações</th>
+                    
+                </tr> 
+            </thead>
+            <tbody>
+                {% for budget in budgets %}
+                    <tr>
+                        <!--aqui definimos o conteúdo das colunas da tabela, cada novo th é uma coluna nova-->                        
+                        
+                        <td>{{ budget.number_os }}</td>
+                        <td>{{ budget.partner_name }}</td>
+                        <td>{{ budget.partner_cnpj }}</td>
+                        <td>{{ budget.partner_category }}</td>
+                        <td>{{ budget.status }}</td>
+                        <td>{{ budget.total_services }}</td>
+                        <td>{{ budget.total_products }}</td>
+                        <td>{{ budget.total_os }}</td>
+                        <td>{{ budget.plates }}</td>
+                        <td>{{ budget.client }}</td>
+                        
+                        <td>
+                            {% for product in budget.products %}
+                                {{ product.title }} - R$ {{ product.seller_price }}<br>
+                            {% empty %}
+                                Nenhum produto
+                            {% endfor %}
+                        </td>
+                        
+                        <td>
+                            {% for service in budget.services %}
+                                {{ service.name }} - R$ {{ service.total_services }}<br>
+                            {% empty %}
+                                Nenhum serviço
+                            {% endfor %}
+                        </td>
+                        <td>{{ budget.comments }}</td>
+
+                        <td> <!--este td inclui os botões em cada linha da tabela -->
+                            <!--na seção abaixo, estamos definindo os botões de editar, excluir e alterar em uma coluna ao lado do registro apresentado-->
+                            {% if perms.budgets.view_budget %}
+                                <a href="{% url 'budget_detail' budget.id %}" class="btn btn-info btn-sm">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% include 'components/_pagination.html' %} <!--aqui estamos incluindo o componente _pagination.html, e lá na view determinamos quantos registros serão mostrados por página-->
+
+{% endblock %}

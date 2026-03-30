@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do alerta</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="card-header">
+                <h5>Veículo</h5>
+            </div>
+            <p class="card-title">Placas: {{ object.car.plates }}</p> <!--aqui a view está enviando estas informações para serem apresentadas em tela html-->
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="card-header">
+                <h5>Informações do Alerta</h5>
+            </div>
+
+            <p class="card-text"><strong>Tipo de Alerta:</strong> {{ object.alert_type }}</p>
+            <p class="card-text"><strong>Severidade:</strong> {{ object.severity }}</p>
+            <p class="card-text"><strong>Mensagem:</strong> {{ object.message }}</p>
+            <p class="card-text"><strong>Data Limite:</strong> {{ object.due_date }}</p>
+            <p class="card-text"><strong>Status:</strong> {{ object.status }}</p>
+            <p class="card-text"><strong>Data de Cadastro:</strong> {{ object.created_at }}</h3>
+        </div>
+    </div>
+    <a href="{% url 'alert_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+</div>
+
+{% endblock %}

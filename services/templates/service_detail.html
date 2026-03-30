@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do Serviço</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">{{ object.name }}</h3>
+            <p class="card-text">Valor Hora: {{ object.hourly_rate }}</p>
+            <p class="card-text">Qtde de Horas de Execução do Serviço: {{ object.hours }}</p>
+            <p class="card-text">Vlr Total do Serviço: {{ object.total_service }}</p>
+            <p class="card-text">Descrição: {{ object.description }}</p>
+            <p class="card-text">Observações: <strong>{{ object.comments }}</strong></p>  
+            
+            
+                    
+        </div>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn btn-secondary mt-3">Voltar</a>
+</div>
+
+{% endblock %}
